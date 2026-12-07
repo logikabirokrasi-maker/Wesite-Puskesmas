@@ -3,7 +3,6 @@ import crypto from 'crypto';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import fs from 'fs';
 import path from 'path';
-import { createServer as createViteServer } from 'vite';
 import {
   createSessionToken,
   getEnvAdminCredentials,
@@ -3100,6 +3099,7 @@ async function startServer(): Promise<void> {
   // VITE / STATIC SERVING
   // ---------------------------------------------------------------------------
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',

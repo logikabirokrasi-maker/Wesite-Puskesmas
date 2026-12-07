@@ -367,11 +367,13 @@ interface RateBucket {
 
 export class SlidingWindowRateLimiter {
   private buckets = new Map<string, RateBucket>();
+  private readonly maxAttempts: number;
+  private readonly windowMs: number;
 
-  constructor(
-    private readonly maxAttempts: number,
-    private readonly windowMs: number
-  ) {}
+  constructor(maxAttempts: number, windowMs: number) {
+    this.maxAttempts = maxAttempts;
+    this.windowMs = windowMs;
+  }
 
   check(key: string): { allowed: boolean; retryAfterSeconds: number } {
     const now = Date.now();
